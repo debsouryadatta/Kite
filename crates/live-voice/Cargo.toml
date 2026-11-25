@@ -1,0 +1,22 @@
+[package]
+name = "live-voice"
+description = "Native WebRTC client for OpenAI live voice brokered by the Codex App Server (ChatGPT sign-in)."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+codex-rpc = { path = "../codex-rpc" }
+webrtc = "0.21"
+rtc = "0.21"
+async-trait = "0.1"
+opusic-sys = { version = "0.7", default-features = false }
+cpal = "0.18"
+bytes = "1"
+
+[dev-dependencies]
+tracing-subscriber.workspace = true
