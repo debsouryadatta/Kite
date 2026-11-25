@@ -1,0 +1,17 @@
+/target
+/dist
+*.DS_Store
+.env
+/app/gen
+/app/icons/*.tmp
+
+# Kite handoff transcripts (contain private session data; never commit)
+docs/handoff/
+
+# Private working notes (kept locally, not published)
+/PLAN.md
+/research/
+/output/
+/docs/research/
+/docs/plan/*
+!/docs/plan/CONTRACTS.md

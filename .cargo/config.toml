@@ -1,0 +1,7 @@
+[env]
+# Link Homebrew's libopus statically (no cmake needed): `brew install opus`.
+OPUS_LIB_DIR = "/opt/homebrew/lib"
+OPUS_LIB_STATIC = "true"
+
+# The app needs macOS 14.2+ (ScreenCaptureKit screenshots); ONNX Runtime is built for 13.4.
+MACOSX_DEPLOYMENT_TARGET = "14.2"
