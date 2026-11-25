@@ -1,0 +1,18 @@
+[package]
+name = "brain"
+description = "rough-air's answer pipeline: prompt, router, streaming statement scanner and the sandboxed drawing-program engine."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rquickjs = { version = "0.14", default-features = false, features = ["parallel"] }
+
+[dev-dependencies]
+codex-rpc = { path = "../codex-rpc" }
+tokio.workspace = true
+base64.workspace = true

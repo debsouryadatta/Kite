@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/codex-rpc"]
+members = ["crates/codex-rpc", "crates/brain"]
 
 [workspace.package]
 edition = "2024"
