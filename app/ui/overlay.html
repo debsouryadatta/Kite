@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kite overlay</title>
+<link rel="preload" href="fonts/PatrickHand-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="overlay.css">
+<link rel="stylesheet" href="overlay-agency.css">
+</head>
+<body>
+<svg id="ink" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cards"></div>
+<div id="notes"></div>
+<div id="pills"></div>
+<div id="agency"></div>
+<div id="caption"></div>
+<div id="hud"></div>
+<div id="toast"></div>
+<div id="mist"><i class="e t"></i><i class="e r"></i><i class="e b"></i><i class="e l"></i></div>
+<canvas id="hl"></canvas>
+<div id="trails"><canvas id="fx"></canvas></div>
+<div id="buddy" data-mode="idle">
+  <div class="halo"></div>
+  <div class="orbit"><i></i><i></i><i></i></div>
+  <svg viewBox="0 0 24 24"><path d="M5.2 4.6c-.2-1.6 1.5-2.6 2.9-1.8l12.4 7.4c1.5.9 1.1 3.1-.6 3.4l-4.6.8c-.9.2-1.7.7-2.2 1.5l-2.5 4.1c-.9 1.5-3.2 1.1-3.5-.7L5.2 4.6z" fill="#3B7CD7" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg>
+  <div class="cwave"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="bubble"></div>
+</div>
+<div id="notch" data-state="idle" aria-live="polite">
+  <div class="nrow">
+    <div class="wing l"><span class="glyph"></span><span class="nlabel"></span></div>
+    <div class="ngap"></div>
+    <div class="wing r"><span class="nwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ndots"><i></i><i></i><i></i></span></div>
+  </div>
+  <div class="ntext"></div>
+</div>
+<script src="sounds.js"></script>
+<script src="sketch.js"></script>
+<script src="overlay-agency.js"></script>
+<script src="overlay.js"></script>
+</body>
+</html>
