@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kite Browser Bridge</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" width="28" height="28" alt="">
+    <h1>Kite Browser Bridge</h1>
+  </header>
+  <div class="status">
+    <span id="dot" class="dot"></span>
+    <span id="state">Checking…</span>
+  </div>
+  <p id="detail" class="detail"></p>
+  <dl>
+    <dt>Port</dt><dd id="port">–</dd>
+    <dt>Active tasks</dt><dd id="sessions">0</dd>
+    <dt>Version</dt><dd id="version">–</dd>
+    <dt>Extension ID</dt><dd id="extid" class="mono">–</dd>
+  </dl>
+  <div class="buttons">
+    <button id="reconnect">Reconnect</button>
+    <button id="trust" hidden>Trust this Kite</button>
+  </div>
+  <p class="note">Kite only connects to the Kite app on this Mac (127.0.0.1). It never types into password, one-time-code or card fields. Press "Cancel" on Chrome's debugging bar to take a tab back.</p>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

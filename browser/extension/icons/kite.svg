@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Kite Browser Bridge icon: a two-tone kite with spars and a tail. Original artwork. -->
+  <polygon points="64,6 24,44 64,98" fill="#45B8F2"/>
+  <polygon points="64,6 104,44 64,98" fill="#1C7FD0"/>
+  <line x1="64" y1="6" x2="64" y2="98" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <line x1="24" y1="44" x2="104" y2="44" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="64,98 58,106 66,113 58,120 62,126" fill="none" stroke="#F2A33A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="56,104 52,110 60,108" fill="#F2A33A"/>
+  <polygon points="68,111 72,117 64,115" fill="#F2A33A"/>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Kite Browser Bridge",
+  "short_name": "Kite Bridge",
+  "version": "0.1.0",
+  "description": "Lets the Kite app on this Mac read and act on Chrome tabs through a local-only connection.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2vnskLYymp+CQ2uMXaxLOzt8fk2uXbhtVq9gvOY0loQ9B0VviJYZpzImiQviaE0W0DeZY9vL/AqH6JCYdj/m1zQJ4lLJBZNADUE1SfqGm1hLKoTar3xMhWNBW78g4+o95CEQ/SfyD3gGPtH8oQoia/BulMMQmorfUs9+k0I+yZeWviL27O7Bbobe3UbLeMND6+TpG/D1liBmkvv+pZd7WQWrK6gXTTKAXvPV4z8LeMoSAzddanBGZWwSnEwFnvrClzAUXhpKPcR36F7ftcafHLcFvBqmIWi27cscg/dD90WqpunMLtKHYtP+BzJlAdP/gIYFBCd3O2ZYakWN3DnMswIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": ["debugger", "tabs", "tabGroups", "storage", "alarms"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_title": "Kite Browser Bridge",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}
