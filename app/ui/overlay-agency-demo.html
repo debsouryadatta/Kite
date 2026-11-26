@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kite overlay agency demo</title>
+<!-- Demo harness for overlay-agency.{js,css} on a fake desktop.
+     ?scene=all (default) | consent | risky | drive | paused | result | more | live
+     ?notch=1 draws a MacBook notch and splits the drive pill around it. -->
+<link rel="stylesheet" href="overlay.css">
+<link rel="stylesheet" href="overlay-agency.css">
+<style>
+  .wall { position: fixed; inset: 0; z-index: 0; overflow: hidden;
+    background:
+      radial-gradient(60% 70% at 18% 82%, rgba(93, 63, 211, .75), transparent 60%),
+      radial-gradient(55% 60% at 85% 20%, rgba(28, 110, 200, .7), transparent 62%),
+      radial-gradient(50% 50% at 70% 90%, rgba(200, 70, 140, .45), transparent 60%),
+      linear-gradient(160deg, #0d1330, #1a1240 55%, #0a0f24); }
+  .menubar { position: absolute; left: 0; right: 0; top: 0; height: 30px; display: flex; align-items: center; gap: 18px; padding: 0 14px;
+    background: rgba(20, 20, 30, .35); backdrop-filter: blur(20px); color: rgba(255,255,255,.92); font: 500 13px -apple-system, system-ui, sans-serif; }
+  .menubar b { font-weight: 700; } .menubar .r { margin-left: auto; display: flex; gap: 16px; }
+  .hwnotch { position: fixed; top: 0; left: 50%; width: 196px; height: 32px; transform: translateX(-50%); background: #000; border-radius: 0 0 12px 12px; z-index: 999; box-shadow: 0 0 0 1px rgba(255,255,255,.04); }
+  .win { position: absolute; left: 8%; top: 120px; width: 52%; height: 62%; border-radius: 12px; background: #fbfbfa; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 .5px rgba(0,0,0,.4); overflow: hidden; }
+  .win .bar { height: 36px; background: #ececec; border-bottom: 1px solid #ddd; display: flex; align-items: center; gap: 8px; padding: 0 13px; }
+  .win .bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; } .win .bar i:nth-child(2) { background: #febc2e; } .win .bar i:nth-child(3) { background: #28c840; }
+  .win .doc { padding: 28px 36px; font: 15px/1.6 -apple-system, system-ui, sans-serif; color: #222; }
+  .win .doc h1 { font-size: 22px; margin: 0 0 10px; } .win .doc p { margin: 0 0 10px; color: #444; }
+  .dock { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 520px; height: 62px; border-radius: 20px; background: rgba(255,255,255,.16); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.18); }
+</style>
+</head>
+<body class="notch-open-off">
+<div class="wall" aria-hidden="true">
+  <div class="menubar"><b></b><b>TextEdit</b><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Window</span><span class="r"><span>Wed 26 Nov</span><span>10:24</span></span></div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="doc"><h1>Trip notes</h1><p>Lisbon, three days. Flights from London on Friday evening, back Monday morning.</p><p>Stay near Alfama. Book the tram 28 early, it gets busy by ten.</p></div></div>
+  <div class="dock"></div>
+</div>
+<div id="agency"></div>
+<script src="overlay-agency.js"></script>
+<script>
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search), scene = q.get("scene") || "all";
+  if (q.get("notch") === "1") { var n = document.createElement("div"); n.className = "hwnotch"; document.body.appendChild(n); }
+  var now = Date.now(), min = 60e3;
+  // Fake backend: logs and answers like the real one would, with a short delay.
+  function invoke(cmd, args) {
+    console.info("[demo] invoke", cmd, JSON.stringify(args || {}));
+    return new Promise(function (res) { setTimeout(function () {
+      if (cmd === "consent_answer") A.onEvent({ type: "consent_end", id: args.id, answer: args.answer });
+      if (cmd === "drive_stop") A.onEvent({ type: "drive", state: "stopped", text: "Okay, it's all yours." });
+      if (cmd === "job_answer") { var j = jobs[args.id]; if (j) { j.status = "running"; j.needs = []; j.status_line = "Continuing"; A.onEvent({ type: "job", job: j }); } }
+      res(cmd === "jobs_list" ? null : null);
+    }, 350); });
+  }
+  var A = window.KiteAgency.mount(document.getElementById("agency"), invoke, { onOpenJob: function (id) { console.info("[demo] open job", id); }, onHitsChanged: function () {} });
+
+  var jobs = {
+    j1: { id: "j1", title: "One-page PDF on home solar", status: "running", created_at: now - 4 * min, status_line: "Drafting the text", plan: [{ step: "Look up 2026 install costs", status: "completed" }, { step: "Compare panel types", status: "completed" }, { step: "Draft the text", status: "in_progress" }, { step: "Lay out the PDF", status: "pending" }, { step: "Check the numbers", status: "pending" }], needs: [] },
+    j2: { id: "j2", title: "Tidy the website repo", status: "needs_you", created_at: now - 9 * min, status_line: "Waiting for your yes", plan: [{ step: "Read the project", status: "completed" }, { step: "Install packages", status: "in_progress" }, { step: "Fix lint errors", status: "pending" }],
+      needs: [{ request: "r1", kind: "command", text: "Install the project's packages. This runs outside the job folder.", detail: { command: "npm install --no-audit", cwd: "/Users/you/Desktop/site" }, options: [] }] },
+    j3: { id: "j3", title: "Compare 3 standing desks", status: "running", created_at: now - 12 * min, plan: [{ step: "Shortlist", status: "completed" }, { step: "Compare", status: "completed" }, { step: "Write it up", status: "in_progress" }], needs: [] },
+    j8: { id: "j8", title: "Plan a weekend in Lisbon", status: "needs_you", created_at: now - 2 * min, status_line: "Waiting for your answer", plan: [], needs: [{ request: "q1", kind: "question", text: "Which weekend works for you?", options: ["Dec 5–7", "Dec 12–14", "Jan 9–11"] }] },
+    j6: { id: "j6", title: "Summarize this week's Linear issues", status: "queued", created_at: now - 30e3, plan: [], needs: [] },
+  };
+  var desksDone = { id: "j3", title: "Compare 3 standing desks", status: "done", created_at: now - 12 * min, finished_at: now, status_line: "Done",
+    plan: [{ step: "Shortlist", status: "completed" }, { step: "Compare", status: "completed" }, { step: "Write it up", status: "completed" }], needs: [],
+    result: { answer: "The Flexispot E7 is the best value: steadiest at full height and $120 less than the Uplift V2.", artifacts: ["/Users/you/Kite/Jobs/2026-11-26 Standing desks/output/standing-desks.pdf", "/Users/you/Kite/Jobs/2026-11-26 Standing desks/output/standing-desks.csv"], next_actions: ["Email this to me", "Add a desk under $400"] } };
+  function ev(e) { A.onEvent(e); }
+  function job(id) { ev({ type: "job", job: JSON.parse(JSON.stringify(jobs[id])) }); }
+
+  var scenes = {
+    all: function () {
+      ev({ type: "meeting", title: "Design review", starts_at: now + 4 * min + 20e3, join_url: "https://meet.google.com/abc-defg-hij" });
+      ev({ type: "quiet", on: true, reason: "call" });
+      job("j1"); job("j3"); job("j2");
+      ev({ type: "folder_access", folder: "/Users/you/Desktop" });
+      ev({ type: "suggest_connect", key: "notion", title: "Notion" });
+      ev({ type: "suggestions", items: [
+        { id: "s1", title: "Turn today's meeting notes into tasks", task: "Read the notes from Design review and add the action items to Linear." },
+        { id: "s2", title: "Draft the weekly update", task: "Summarize what changed in the portfolio repo this week as a short email draft." },
+        { id: "s3", title: "Clean up Downloads", task: "Sort ~/Downloads into folders by type and list anything over 500 MB." } ] });
+    },
+    consent: function () {
+      job("j1");
+      ev({ type: "consent", id: "c1", title: "Fill in the trip form in Safari", detail: "Type your dates and the hotel name, then stop before submitting.", risky: false, expires_ms: 30000 });
+    },
+    risky: function () {
+      job("j1");
+      ev({ type: "consent", id: "c2", title: "Send the email to Alex", detail: "“Hi Alex, here's the standing desk comparison…” with standing-desks.pdf attached.", risky: true, expires_ms: now + 20000 });
+    },
+    drive: function () {
+      ev({ type: "drive", state: "driving", text: "Typing the trip dates", step: 3, max_steps: 40 });
+      job("j1");
+    },
+    paused: function () {
+      ev({ type: "drive", state: "driving", text: "Typing the trip dates", step: 7, max_steps: 40 });
+      ev({ type: "drive", state: "paused", text: "", step: 7, max_steps: 40 });
+    },
+    result: function () {
+      job("j1"); job("j3");
+      ev({ type: "job", job: desksDone });
+    },
+    more: function () {
+      ["j1", "j2", "j3", "j8", "j6"].forEach(job);
+      setTimeout(function () { var m = document.querySelector(".ka-chip.more"); if (m) m.click(); }, 50);
+    },
+    question: function () { job("j1"); job("j8"); },
+    live: function () {
+      var t = 0, at = function (ms, f) { t += ms; setTimeout(f, t); };
+      at(300, function () { job("j1"); });
+      at(1500, function () { ev({ type: "meeting", title: "Design review", starts_at: Date.now() + 70e3, join_url: "https://meet.google.com/abc" }); });
+      at(1500, function () { job("j2"); });
+      at(3000, function () { job("j3"); });
+      at(1500, function () { ev({ type: "job", job: desksDone }); });
+      at(9500, function () { ev({ type: "consent", id: "c3", title: "Fill in the trip form in Safari", detail: "Then stop before submitting.", risky: false, expires_ms: 12000 }); });
+      at(3000, function () { ev({ type: "consent_end", id: "c3", answer: "yes" }); ev({ type: "drive", state: "driving", text: "Opening Safari", step: 1, max_steps: 40 }); });
+      at(1500, function () { ev({ type: "drive", state: "driving", text: "Typing the dates", step: 4, max_steps: 40 }); });
+      at(1800, function () { ev({ type: "drive", state: "paused", step: 4, max_steps: 40 }); });
+      at(2200, function () { ev({ type: "drive", state: "driving", text: "Typing the hotel", step: 6, max_steps: 40 }); });
+      at(2000, function () { ev({ type: "drive", state: "stopped", text: "Okay, it's all yours." }); });
+    },
+  };
+  (scenes[scene] || scenes.all)();
+})();
+</script>
+</body>
+</html>

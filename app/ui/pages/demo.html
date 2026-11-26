@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Kite pages demo</title>
+<!-- Demo harness for the WS8 settings pages. Runs on the mock backend (pages/mock.js).
+     Open: demo.html#jobs  ·  ?job=j3 opens a job detail  ·  ?nostream freezes the fake events
+     Other flags: ?signedout · ?browser=off · ?jobs=empty · ?routines=empty · ?edit=r3 · ?mem=notes.md · ?dialog=mcp -->
+<link rel="stylesheet" href="../settings.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="drag-strip"></div>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs>
+        <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b9bff"/><stop offset="1" stop-color="#2a5fc4"/></linearGradient>
+        <radialGradient id="gah" cx=".42" cy=".42" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+        <rect width="100" height="100" rx="23" fill="url(#ga)"/><circle cx="42" cy="42" r="34" fill="url(#gah)"/>
+        <path d="M33 27.5c-.6-4.4 4.1-7.1 7.9-4.9l32.6 19.5c4 2.4 2.9 8.3-1.7 9.1l-12.2 2.1c-2.5.4-4.6 1.9-5.9 4l-6.6 10.8c-2.4 4-8.5 2.8-9.2-1.8L33 27.5z" fill="#fff"/></svg>
+      <span class="wordmark">Kite</span>
+    </div>
+    <nav class="nav" aria-label="Sections" id="nav">
+      <a href="#home" data-page="home"><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.5l8.5 6.7"/><path d="M5.5 8.8V19a1.5 1.5 0 0 0 1.5 1.5h3V15h4v5.5h3a1.5 1.5 0 0 0 1.5-1.5V8.8"/></svg><span>Home</span></a>
+    </nav>
+    <div class="sidebar-foot"><span class="dot ok"></span><span>Kite · pages demo</span></div>
+  </aside>
+  <div class="main">
+    <div class="topbar" id="topbar"></div>
+    <main class="scroll" id="scroll">
+      <section class="page" data-page="home">
+        <header class="page-head"><h1>Pages demo</h1><p>The WS8 settings pages on mock data. Pick one in the sidebar.</p></header>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get("job")) window.__KITE_OPEN_JOB__ = q.get("job");
+    if (q.get("page") && !location.hash) location.hash = q.get("page");
+  })();
+</script>
+<script src="kit.js"></script>
+<script src="mock.js"></script>
+<script src="host.js"></script>
+<script src="jobs.js"></script>
+<script src="routines.js"></script>
+<script src="memory.js"></script>
+<script src="connectors.js"></script>
+<script src="browser.js"></script>
+<script src="actions.js"></script>
+<script>
+  // Minimal stand-in for settings.js: sidebar entries, sections and routing.
+  (function () {
+    "use strict";
+    var NAMES = ["jobs", "routines", "memory", "connectors", "browser", "actions"];
+    var nav = document.getElementById("nav"), scroll = document.getElementById("scroll");
+    NAMES.forEach(function (n) {
+      var p = window.KitePages[n];
+      if (!p) return;
+      var a = document.createElement("a");
+      a.href = "#" + n; a.dataset.page = n;
+      a.innerHTML = p.icon + "<span>" + p.title + "</span>" + (n === "jobs" ? '<span class="nav-badge hidden" id="navJobsBadge"></span>' : "");
+      nav.appendChild(a);
+      var s = document.createElement("section");
+      s.className = "page"; s.dataset.page = n;
+      scroll.appendChild(s);
+    });
+    function go() {
+      var page = (location.hash || "#home").slice(1);
+      if (NAMES.indexOf(page) < 0) page = "home";
+      document.querySelectorAll(".page").forEach(function (p) { p.classList.toggle("active", p.dataset.page === page); });
+      document.querySelectorAll(".nav a").forEach(function (a) { var on = a.dataset.page === page; a.classList.toggle("active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+      scroll.scrollTop = 0;
+    }
+    window.addEventListener("hashchange", go);
+    go();
+    scroll.addEventListener("scroll", function () { document.getElementById("topbar").classList.toggle("scrolled", scroll.scrollTop > 2); }, { passive: true });
+    window.KitePagesHost.autoMount();
+  })();
+</script>
+</body>
+</html>
