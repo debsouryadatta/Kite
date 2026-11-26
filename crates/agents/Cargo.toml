@@ -1,0 +1,19 @@
+[package]
+name = "agents"
+description = "Kite background agents: sandboxed Codex jobs, approvals, follow-ups, persistence, routines and daily suggestions."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tokio.workspace = true
+codex-rpc = { path = "../codex-rpc" }
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std", "serde"] }
+
+[dev-dependencies]
+tracing-subscriber.workspace = true
