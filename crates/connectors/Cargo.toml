@@ -1,0 +1,20 @@
+[package]
+name = "connectors"
+description = "Kite's connector layer: custom MCP entries (Keychain secrets), per-thread Codex MCP config, suggest-connect, bundled skills."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3"
+
+[dev-dependencies]
+codex-rpc = { path = "../codex-rpc" }
+tokio.workspace = true
