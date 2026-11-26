@@ -1,0 +1,19 @@
+[package]
+name = "machine-context"
+description = "What is on the Mac right now: front app, document text, browser page, selection, apps (AX + file readers)."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+# Raw deflate for the tiny xlsx (zip) reader.
+flate2 = "1"
+# macOS only (Kite is a Mac app).
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"

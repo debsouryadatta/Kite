@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/codex-rpc", "crates/brain", "crates/openai-api", "crates/live-voice", "crates/local-tts", "crates/memory"]
+members = ["crates/codex-rpc", "crates/brain", "crates/openai-api", "crates/live-voice", "crates/local-tts", "crates/machine-context", "crates/memory"]
 
 [workspace.package]
 edition = "2024"
