@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Kite</title>
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="pages/pages.css">
+</head>
+<body>
+<div class="app">
+  <!-- ───────────── Sidebar ───────────── -->
+  <aside class="sidebar">
+    <div class="drag-strip" data-tauri-drag-region></div>
+    <div class="brand" data-tauri-drag-region>
+      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs>
+        <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b9bff"/><stop offset="1" stop-color="#2a5fc4"/></linearGradient>
+        <radialGradient id="gah" cx=".42" cy=".42" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+        <rect width="100" height="100" rx="23" fill="url(#ga)"/><circle cx="42" cy="42" r="34" fill="url(#gah)"/>
+        <path d="M33 27.5c-.6-4.4 4.1-7.1 7.9-4.9l32.6 19.5c4 2.4 2.9 8.3-1.7 9.1l-12.2 2.1c-2.5.4-4.6 1.9-5.9 4l-6.6 10.8c-2.4 4-8.5 2.8-9.2-1.8L33 27.5z" fill="#fff"/></svg>
+      <span class="wordmark" data-tauri-drag-region>Kite</span>
+    </div>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="#home" data-page="home">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.5l8.5 6.7"/><path d="M5.5 8.8V19a1.5 1.5 0 0 0 1.5 1.5h3V15h4v5.5h3a1.5 1.5 0 0 0 1.5-1.5V8.8"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="#jobs" data-page="jobs">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 8.5 12 4.5l8 4-8 4z"/><path d="m4 12.5 8 4 8-4"/><path d="m4 16.5 8 4 8-4"/></svg>
+        <span>Jobs</span>
+        <span class="nav-badge hidden" id="navJobsBadge"></span>
+      </a>
+      <a href="#routines" data-page="routines">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4.5v4h-4"/><path d="M12 8v4.2l2.6 1.6"/></svg>
+        <span>Routines</span>
+      </a>
+      <a href="#memory" data-page="memory">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M6 4.5h9.5L19 8v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V6a1.5 1.5 0 0 1 1-1.5z"/><path d="M15 4.5V8.5h4"/><path d="M8.5 12.5h7M8.5 16h5"/></svg>
+        <span>Memory</span>
+      </a>
+      <a href="#connectors" data-page="connectors">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 14v6M14 17h6"/></svg>
+        <span>Connectors</span>
+      </a>
+      <a href="#browser" data-page="browser">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5z"/></svg>
+        <span>Browser</span>
+      </a>
+      <a href="#actions" data-page="actions">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M7 4.2 18.2 12l-5 .9-2.8 4.6z"/><path d="m13.2 12.9 3.6 5.6"/><path d="M4 9.5 2.8 9M5.2 5.2 4.4 4.4M9.5 4 9 2.8"/></svg>
+        <span>Actions</span>
+      </a>
+      <a href="#voice" data-page="voice">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M18.5 11a6.5 6.5 0 0 1-13 0"/><path d="M12 17.5V21"/></svg>
+        <span>Voice</span>
+      </a>
+      <a href="#models" data-page="models">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M11 4.2c.3-.9 1.6-.9 1.9 0l1.2 3.4a3 3 0 0 0 1.9 1.9l3.4 1.2c.9.3.9 1.6 0 1.9L16 13.8a3 3 0 0 0-1.9 1.9l-1.2 3.4c-.3.9-1.6.9-1.9 0l-1.2-3.4a3 3 0 0 0-1.9-1.9l-3.4-1.2c-.9-.3-.9-1.6 0-1.9l3.4-1.2a3 3 0 0 0 1.9-1.9z"/><path d="M19 2.5v3M20.5 4h-3"/></svg>
+        <span>Models</span>
+      </a>
+      <a href="#connection" data-page="connection">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5"/><path d="M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v4"/></svg>
+        <span>Connection</span>
+      </a>
+      <a href="#permissions" data-page="permissions">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 3 19.5 6v5.6c0 4.4-3.1 8.2-7.5 9.4-4.4-1.2-7.5-5-7.5-9.4V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+        <span>Permissions</span>
+        <span class="nav-badge hidden" id="navPermBadge"></span>
+      </a>
+      <a href="#shortcuts" data-page="shortcuts">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></svg>
+        <span>Shortcuts &amp; behavior</span>
+      </a>
+      <a href="#advanced" data-page="advanced">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+        <span>Advanced</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <span class="dot" id="footDot"></span>
+      <span id="version">Kite</span>
+    </div>
+  </aside>
+
+  <!-- ───────────── Content ───────────── -->
+  <div class="main">
+    <div class="topbar" id="topbar" data-tauri-drag-region></div>
+    <main class="scroll" id="scroll">
+
+      <!-- HOME -->
+      <section class="page" data-page="home">
+        <div class="hero">
+          <h1 class="hero-title">What can Kite help with?</h1>
+          <p class="hero-sub">Kite sees your screen, answers out loud and draws right where you're looking.</p>
+
+          <form class="ask" id="askForm" autocomplete="off">
+            <input id="askText" type="text" placeholder="Ask Kite about your screen…" aria-label="Ask Kite">
+            <button id="askBtn" type="submit" class="btn primary icon-btn" title="Ask" aria-label="Ask">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+            </button>
+          </form>
+
+          <div class="hero-actions">
+            <button id="talkHome" class="btn primary lg talk-btn">
+              <span class="talk-dot"></span>
+              <svg class="ico mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M18.5 11a6.5 6.5 0 0 1-13 0"/><path d="M12 17.5V21"/></svg>
+              <span class="talk-label">Start talk mode</span>
+            </button>
+            <button id="newConvoHome" class="btn secondary lg">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              New conversation
+            </button>
+          </div>
+
+          <p class="hint" id="hint">Hold <span id="hkKeys" class="keys"></span> and talk</p>
+        </div>
+
+        <div class="chips" id="chips">
+          <button class="chip" data-go="connection" id="chipCodex"><span class="dot"></span><span class="chip-text">Codex</span></button>
+          <button class="chip" data-go="voice" id="chipVoice"><span class="dot"></span><span class="chip-text">Voice</span></button>
+          <button class="chip" data-go="permissions" id="chipPerms"><span class="dot"></span><span class="chip-text">Permissions</span></button>
+        </div>
+
+        <h2 class="group-title">Try asking</h2>
+        <div class="card examples" id="examples">
+          <button class="example" data-q="Explain what's on my screen"><span>Explain what's on my screen</span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="example" data-q="Walk me through exporting this as PDF"><span>Walk me through exporting this as PDF</span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="example" data-q="Show me in 3D how a CPU, GPU and RAM fit together"><span>Show me in 3D how a CPU, GPU and RAM fit together</span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="example" data-q="Who is Faker? Show me a photo"><span>Who is Faker? Show me a photo</span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </section>
+
+      <!-- VOICE -->
+      <section class="page" data-page="voice">
+        <header class="page-head">
+          <h1>Voice</h1>
+          <p>Choose how Kite hears you, who speaks its answers, and how they sound.</p>
+        </header>
+
+        <div class="group-head"><h2 class="group-title">Speech to text</h2><span class="pill accent">In use</span></div>
+        <div class="card">
+          <div class="row">
+            <div class="label"><b>Speech-to-text model</b><small>Turns what you say into text. Apple Speech runs on this Mac and needs Dictation on (System Settings → Keyboard → Dictation).</small></div>
+            <div class="ctrl"><span class="sel"><select id="sttEngine"><option value="apple">Apple Speech (on-device)</option><option value="parakeet" disabled>Parakeet (coming soon)</option><option value="whisper" disabled>Whisper (coming soon)</option></select></span></div>
+          </div>
+        </div>
+
+        <h2 class="group-title">Answers</h2>
+
+        <div class="card">
+          <div class="row">
+            <div class="label"><b>Who speaks the answers</b><small>Natural voice starts in about 0.3 s and works offline. Mac voice is instant. OpenAI voice sounds best but starts 1.5–2 s later.</small></div>
+            <div class="ctrl"><span class="sel"><select id="voiceMode"><option value="neural">Natural voice (on-device)</option><option value="local">Mac voice (instant)</option><option value="open_ai">OpenAI voice (best quality)</option></select></span></div>
+          </div>
+          <div class="row">
+            <div class="label"><b>Talk mode</b><small>Kite: hands-free, sees your screen and draws every time, answers in the voice above. OpenAI live: snappier chat, but it may not use your screen.</small></div>
+            <div class="ctrl"><span class="sel"><select id="talkEngine"><option value="kite">Kite (sees your screen)</option><option value="openai_live">OpenAI live voice (experimental)</option></select></span></div>
+          </div>
+          <div class="row">
+            <div class="label"><b>Speaking speed</b><small>Applies to the natural and Mac voices.</small></div>
+            <div class="ctrl range-ctrl">
+              <input id="localRate" type="range" min="0.6" max="1.8" step="0.05" aria-label="Speaking speed">
+              <output id="rateOut" class="mono">1.00×</output>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-head"><h2 class="group-title">Natural voice</h2><span class="pill accent hidden" data-inuse="neural">In use</span></div>
+        <div class="card">
+          <div class="row">
+            <div class="label"><b>Supertonic 3</b><small id="neuralInfo">Runs on this Mac. One-time 410 MB download.</small></div>
+            <div class="ctrl">
+              <div class="meter-wrap hidden" id="neuralMeter"><div class="meter"><i id="neuralBar"></i></div><span class="mono muted" id="neuralPct">0%</span></div>
+              <span class="pill ok hidden" id="neuralPill">Installed</span>
+              <button id="neuralDl" class="btn primary hidden">Download</button>
+            </div>
+          </div>
+          <div class="row" id="neuralVoiceRow">
+            <div class="label"><b>Voice</b></div>
+            <div class="ctrl">
+              <span class="sel"><select id="neuralVoice"></select></span>
+              <button id="neuralTest" class="btn secondary">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5z"/></svg>Test
+              </button>
+            </div>
+          </div>
+          <div class="row" id="neuralStepsRow">
+            <div class="label"><b>Quality</b><small>Higher quality takes a little longer to start speaking.</small></div>
+            <div class="ctrl"><span class="sel"><select id="neuralSteps"><option value="4">Fastest</option><option value="5">Balanced</option><option value="8">Best</option></select></span></div>
+          </div>
+        </div>
+
+        <div class="group-head"><h2 class="group-title">OpenAI voice</h2><span class="pill accent hidden" data-inuse="open_ai">In use</span></div>
+        <div class="card">
+          <div class="row" id="liveVoiceRow">
+            <div class="label"><b>Live voice</b><small>Used for answers and talk mode with your ChatGPT sign-in.</small></div>
+            <div class="ctrl"><span class="sel"><select id="liveVoice"></select></span></div>
+          </div>
+          <div class="row hidden" id="apiVoiceRow">
+            <div class="label"><b>API voice</b><small>Used with your OpenAI API key.</small></div>
+            <div class="ctrl"><span class="sel"><select id="apiVoice"><option>marin</option><option>cedar</option><option>alloy</option><option>ash</option><option>ballad</option><option>coral</option><option>echo</option><option>sage</option><option>shimmer</option><option>verse</option></select></span></div>
+          </div>
+        </div>
+
+        <div class="group-head"><h2 class="group-title">Mac voice</h2><span class="pill accent hidden" data-inuse="local">In use</span></div>
+        <div class="card">
+          <div class="row">
+            <div class="label"><b>System voice</b><small>Get better voices in System Settings → Accessibility → Spoken Content.</small></div>
+            <div class="ctrl">
+              <span class="sel"><select id="localVoice"></select></span>
+              <button id="testVoice" class="btn secondary">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5z"/></svg>Test
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="group-title">Talk mode</h2>
+        <div class="card">
+          <div class="row">
+            <div class="label"><b>Hands-free conversation</b><small>Just talk, no keys. Kite answers when you pause, then listens again. Hold ⌃⌥ to interrupt. Esc stops it.</small></div>
+            <div class="ctrl"><button id="talkBtn" class="btn secondary talk-btn"><span class="talk-dot"></span><span class="talk-label">Start talk mode</span></button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODELS -->
+      <section class="page" data-page="models">
+        <header class="page-head">
+          <h1>Models</h1>
+          <p>Kite picks a model for each kind of question. Faster models answer sooner; deeper ones think harder.</p>
+        </header>
+        <div class="card">
+          <div class="row">
+            <div class="label"><b>Use one model for everything</b><small>Overrides the picks below. Handy for testing.</small></div>
+            <div class="ctrl"><span class="sel"><select id="forceModel"></select></span></div>
+          </div>
+        </div>
+        <div class="group-head"><h2 class="group-title">By kind of question</h2><span class="muted small">Model · Effort</span></div>
+        <div class="card" id="lanes"></div>
+      </section>
+
+      <!-- CONNECTION -->
+      <section class="page" data-page="connection">
+        <header class="page-head">
+          <h1>Connection</h1>
+          <p>How Kite reaches OpenAI. Your ChatGPT subscription through the Codex CLI needs no API key.</p>
+        </header>
+        <div class="card">
+          <div class="row">
+            <div class="label"><b>Route</b><small>Switch any time. Your other settings stay the same.</small></div>
+            <div class="ctrl">
+              <div class="seg" role="radiogroup" aria-label="Route">
+                <label><input type="radio" name="route" value="codex"><span>ChatGPT sign-in</span></label>
+                <label><input type="radio" name="route" value="api_key"><span>OpenAI API key</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="codexGroup">
+          <h2 class="group-title">ChatGPT via Codex CLI</h2>
+          <div class="card">
+            <div class="row" id="codexRow">
+              <div class="label"><b>Codex CLI</b><small id="codexInfo">Checking…</small></div>
+              <div class="ctrl">
+                <span id="codexPill" class="pill warn">Checking</span>
+                <button id="signIn" class="btn primary hidden">Sign in</button>
+              </div>
+            </div>
+            <div class="row" id="usageRow">
+              <div class="label"><b>Usage this week</b><small id="usageInfo">—</small></div>
+              <div class="ctrl"><div class="meter-wrap"><div class="meter wide"><i id="usageBar"></i></div><span class="mono muted" id="usagePct">—</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="apiGroup" class="hidden">
+          <h2 class="group-title">OpenAI API</h2>
+          <div class="card">
+            <div class="row" id="keyRow">
+              <div class="label"><b>API key</b><small>Stored only in Kite's settings file on this Mac.</small></div>
+              <div class="ctrl"><input id="apiKey" class="field" type="password" placeholder="sk-…" spellcheck="false"></div>
+            </div>
+            <div class="row" id="rtRow">
+              <div class="label"><b>Talk mode model</b><small>Realtime model used for hands-free talk on this route.</small></div>
+              <div class="ctrl"><input id="rtModel" class="field mono" type="text" spellcheck="false"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERMISSIONS -->
+      <section class="page" data-page="permissions">
+        <header class="page-head">
+          <h1>Permissions</h1>
+          <p id="permSummary">Kite needs a few macOS permissions to see, hear and point.</p>
+          <button class="btn primary" id="grantAll" type="button">Grant all</button>
+        </header>
+        <div class="card" id="perms"></div>
+        <p class="footnote">After granting, macOS may ask you to quit and reopen Kite.</p>
+      </section>
+
+      <!-- SHORTCUTS & BEHAVIOR -->
+      <section class="page" data-page="shortcuts">
+        <header class="page-head">
+          <h1>Shortcuts &amp; behavior</h1>
+          <p>How you summon Kite and how it behaves between questions.</p>
+        </header>
+        <div class="card">
+          <div class="row">
+            <div class="label"><b>Push-to-talk keys</b><small>Hold these, ask out loud, then let go.</small></div>
+            <div class="ctrl"><span class="sel"><select id="hotkey"><option value="control_option">⌃ Control + ⌥ Option</option><option value="control_command">⌃ Control + ⌘ Command</option><option value="option_command">⌥ Option + ⌘ Command</option><option value="right_command">Right ⌘ Command</option></select></span></div>
+          </div>
+          <div class="row">
+            <div class="label"><b>Always show the buddy cursor</b><small>Keep Kite's cursor next to yours, even when it isn't talking.</small></div>
+            <div class="ctrl"><label class="switch"><input id="buddyAlways" type="checkbox" role="switch"><span></span></label></div>
+          </div>
+          <div class="row">
+            <div class="label"><b>UI sounds</b><small>Soft chirps when you press and let go, pops and chimes while Kite works.</small></div>
+            <div class="ctrl"><label class="switch"><input id="uiSounds" type="checkbox" role="switch"><span></span></label></div>
+          </div>
+          <div class="row">
+            <div class="label"><b>Drawing sound</b><small>What you hear while Kite draws circles, arrows and notes.</small></div>
+            <div class="ctrl">
+              <span class="sel"><select id="drawSound"><option value="off">Off (silent)</option><option value="soft">Soft brush</option><option value="marker">Marker scratch</option></select></span>
+              <button id="drawSoundTest" class="btn secondary"><svg class="ico" viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5z"/></svg>Test</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="label"><b>UI sound volume</b><small>Kept well under the voice.</small></div>
+            <div class="ctrl range-ctrl">
+              <input id="uiVolume" type="range" min="0" max="1" step="0.05" aria-label="UI sound volume">
+              <output id="uiVolumeOut" class="mono">70%</output>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="group-title">Conversation</h2>
+        <div class="card">
+          <div class="row">
+            <div class="label"><b>Start a new conversation after</b><small>Kite forgets the thread after this much quiet time.</small></div>
+            <div class="ctrl"><span class="sel"><select id="idle"><option value="300">5 minutes</option><option value="600">10 minutes</option><option value="1800">30 minutes</option><option value="7200">2 hours</option></select></span></div>
+          </div>
+          <div class="row">
+            <div class="label"><b>New conversation</b><small>Forget the current thread and clear drawings now.</small></div>
+            <div class="ctrl"><button id="newConvo" class="btn secondary">Start fresh</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AGENCY PAGES (rendered by pages/*.js on first visit) -->
+      <section class="page" data-page="jobs"></section>
+      <section class="page" data-page="routines"></section>
+      <section class="page" data-page="memory"></section>
+      <section class="page" data-page="connectors"></section>
+      <section class="page" data-page="browser"></section>
+      <section class="page" data-page="actions"></section>
+
+      <!-- ADVANCED -->
+      <section class="page" data-page="advanced">
+        <header class="page-head">
+          <h1>Advanced</h1>
+          <p>Fine-tuning for screenshots, privacy and debugging.</p>
+        </header>
+        <div class="card">
+          <div class="row">
+            <div class="label"><b>Screenshot size</b><small>Long edge in pixels. Smaller is faster; larger reads tiny text better.</small></div>
+            <div class="ctrl"><span class="sel"><select id="shotMax"><option value="1024">1024 px</option><option value="1280">1280 px</option><option value="1456">1456 px</option><option value="1600">1600 px</option></select></span></div>
+          </div>
+          <div class="row stack">
+            <div class="label"><b>Never capture these apps</b><small>Bundle IDs, one per line. Password managers are listed by default.</small></div>
+            <textarea id="excluded" class="field mono" rows="4" spellcheck="false"></textarea>
+          </div>
+        </div>
+
+        <h2 class="group-title">What Kite can read</h2>
+        <div class="card">
+          <div class="row">
+            <div class="label"><b>Memory</b><small>Use what you asked Kite to remember, keep a daily history and learn your words. Files are on the Memory page.</small></div>
+            <div class="ctrl"><label class="switch"><input id="memoryEnabled" type="checkbox" role="switch"><span></span></label></div>
+          </div>
+          <div class="row">
+            <div class="label"><b>Open documents</b><small>Read the text of the document in the front app (Preview, TextEdit, Word…) when you ask.</small></div>
+            <div class="ctrl"><label class="switch"><input id="ctxDocuments" type="checkbox" role="switch"><span></span></label></div>
+          </div>
+          <div class="row">
+            <div class="label"><b>Browser pages</b><small>Read the address, title and text of the page in the front browser.</small></div>
+            <div class="ctrl"><label class="switch"><input id="ctxPages" type="checkbox" role="switch"><span></span></label></div>
+          </div>
+          <div class="row">
+            <div class="label"><b>All displays</b><small>With more than one display, also send small pictures of the others.</small></div>
+            <div class="ctrl"><label class="switch"><input id="ctxDisplays" type="checkbox" role="switch"><span></span></label></div>
+          </div>
+        </div>
+
+        <h2 class="group-title">Debugging</h2>
+        <div class="card">
+          <div class="row">
+            <div class="label"><b>Show timings on screen</b><small>A small box in the top-right with response times (done ms, first line ms…). Handy for testing.</small></div>
+            <div class="ctrl"><label class="switch"><input id="debugHud" type="checkbox" role="switch"><span></span></label></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="sounds.js"></script>
+<script src="settings.js"></script>
+<script src="pages/kit.js"></script>
+<script src="pages/mock.js"></script>
+<script src="pages/host.js"></script>
+<script src="pages/jobs.js"></script>
+<script src="pages/routines.js"></script>
+<script src="pages/memory.js"></script>
+<script src="pages/connectors.js"></script>
+<script src="pages/browser.js"></script>
+<script src="pages/actions.js"></script>
+<script src="settings-pages.js"></script>
+</body>
+</html>
